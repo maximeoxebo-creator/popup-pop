@@ -26,3 +26,7 @@ uri = "https://popup-pop.zeppelin-apps.com/webhooks"
 [[webhooks.subscriptions]]
 compliance_topics = ["customers/data_request", "customers/redact", "shop/redact"]
 uri = "https://popup-pop.zeppelin-apps.com/webhooks"
+
+[network_access]
+# Vitrine : réglages de la popup (API de l app) et polices Google choisies par le marchand.
+allowed_sources = ["https://popup-pop.zeppelin-apps.com", "https://fonts.googleapis.com", "https://fonts.gstatic.com"]
