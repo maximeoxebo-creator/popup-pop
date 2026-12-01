@@ -6,6 +6,7 @@ import {
 } from "@shopify/shopify-app-remix/server";
 import { PrismaSessionStorage } from "@shopify/shopify-app-session-storage-prisma";
 import prisma from "~/db.server";
+import { migrerJetonsNonExpirants } from "~/migrer-jetons.server";
 
 const shopify = shopifyApp({
   apiKey: process.env.SHOPIFY_API_KEY,
@@ -29,6 +30,13 @@ const shopify = shopifyApp({
     expiringOfflineAccessTokens: true,
   },
 });
+
+// Une fois par démarrage du serveur : les sessions créées avant le SDK v4 ont un
+// jeton qui n'expire jamais, refusé par Shopify à partir du 1er janvier 2027.
+// Sans effet dès qu'elles sont toutes migrées. Voir migrer-jetons.server.ts.
+migrerJetonsNonExpirants().catch((e) =>
+  console.warn("[jetons] migration interrompue :", (e as Error).message),
+);
 
 export default shopify;
 export const apiVersion = ApiVersion.April25;
