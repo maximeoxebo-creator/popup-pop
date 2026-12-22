@@ -1,9 +1,7 @@
-import { type RouteConfig } from "@remix-run/route-config";
-import { flatRoutes } from "@remix-run/fs-routes";
+import { type RouteConfig } from "@react-router/dev/routes";
+import { flatRoutes } from "@react-router/fs-routes";
 
-// Routes déduites des fichiers de app/routes, comme avant le flag
-// v3_routeConfig. Ce fichier est repris tel quel par React Router 7
-// (avec les paquets @react-router/*).
+// Routes déduites des fichiers de app/routes, comme sous Remix.
 export default flatRoutes({
   ignoredRouteFiles: ["**/.*"],
 }) satisfies RouteConfig;

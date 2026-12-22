@@ -5,8 +5,8 @@ import {
   Scripts,
   ScrollRestoration,
   useRouteError,
-} from "@remix-run/react";
-import { boundary } from "@shopify/shopify-app-remix/server";
+} from "react-router";
+import { boundary } from "@shopify/shopify-app-react-router/server";
 
 export default function App() {
   return (

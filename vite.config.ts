@@ -1,14 +1,6 @@
-import { vitePlugin as remix } from "@remix-run/dev";
+import { reactRouter } from "@react-router/dev/vite";
 import { defineConfig, type UserConfig } from "vite";
 import tsconfigPaths from "vite-tsconfig-paths";
-
-// Types du single fetch : useLoaderData renvoie les vraies valeurs (Date,
-// Map…) au lieu de leur forme JSON.
-declare module "@remix-run/node" {
-  interface Future {
-    v3_singleFetch: true;
-  }
-}
 
 if (
   process.env.HOST &&
@@ -47,16 +39,7 @@ export default defineConfig({
     },
   },
   plugins: [
-    remix({
-      future: {
-        v3_fetcherPersist: true,
-        v3_relativeSplatPath: true,
-        v3_throwAbortReason: true,
-        v3_singleFetch: true,
-        v3_lazyRouteDiscovery: true,
-        v3_routeConfig: true,
-      },
-    }),
+    reactRouter(),
     tsconfigPaths(),
   ],
   build: {

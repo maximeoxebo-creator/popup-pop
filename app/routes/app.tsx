@@ -1,7 +1,9 @@
-import type { LoaderFunctionArgs } from "@remix-run/node";
-import { Link, Outlet, useLoaderData, useRouteError } from "@remix-run/react";
-import { boundary } from "@shopify/shopify-app-remix/server";
-import { AppProvider } from "@shopify/shopify-app-remix/react";
+import type { LoaderFunctionArgs } from "react-router";
+import { Link, Outlet, useLoaderData, useRouteError } from "react-router";
+import { boundary } from "@shopify/shopify-app-react-router/server";
+import { AppProvider } from "@shopify/shopify-app-react-router/react";
+import { AppProvider as PolarisAppProvider } from "@shopify/polaris";
+import polarisTranslations from "@shopify/polaris/locales/en.json";
 import { NavMenu } from "@shopify/app-bridge-react";
 import polarisStyles from "@shopify/polaris/build/esm/styles.css?url";
 import shopify from "~/shopify.server";
@@ -37,11 +39,17 @@ export default function App() {
   const { apiKey } = useLoaderData<typeof loader>();
 
   return (
-    <AppProvider isEmbeddedApp apiKey={apiKey}>
-      <NavMenu>
-        <Link to="/app">Accueil</Link>
-      </NavMenu>
-      <Outlet />
+    // L'AppProvider de @shopify/shopify-app-react-router ne charge plus que
+    // App Bridge et les Polaris Web Components. Les pages de l'admin restent
+    // en Polaris React : son fournisseur (traductions, thème) est donc posé
+    // ici, comme le faisait l'AppProvider de shopify-app-remix.
+    <AppProvider apiKey={apiKey}>
+      <PolarisAppProvider i18n={polarisTranslations}>
+        <NavMenu>
+          <Link to="/app">Accueil</Link>
+        </NavMenu>
+        <Outlet />
+      </PolarisAppProvider>
     </AppProvider>
   );
 }

@@ -1,10 +1,10 @@
-import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
-import { useLoaderData, useSubmit, useNavigation } from "@remix-run/react";
+import type { ActionFunctionArgs, LoaderFunctionArgs } from "react-router";
+import { useLoaderData, useSubmit, useNavigation } from "react-router";
 import {
   Page, Layout, Card, TextField, Button, Banner,
   BlockStack, Text, Badge, InlineStack, Divider, Select, RangeSlider, Checkbox,
 } from "@shopify/polaris";
-import { boundary } from "@shopify/shopify-app-remix/server";
+import { boundary } from "@shopify/shopify-app-react-router/server";
 import { authenticate } from "~/shopify.server";
 import prisma, { withDbRetry } from "~/db.server";
 import { useState, useCallback } from "react";
@@ -129,7 +129,7 @@ export const action = async ({ request }: ActionFunctionArgs) => {
   return { success: true };
 };
 
-// Single fetch : les en-têtes posés par authenticate.admin (session
+// Les en-têtes posés par authenticate.admin (session
 // invalide, CSP) doivent être renvoyés par chaque route qui l'appelle.
 export const headers = boundary.headers;
 

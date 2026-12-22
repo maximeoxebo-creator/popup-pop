@@ -3,6 +3,7 @@ node_modules/
 *.log
 build/
 .cache/
+.react-router/
 public/build/
 
 # Prisma
