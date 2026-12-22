@@ -5,7 +5,9 @@ import { RemixServer } from "@remix-run/react";
 import { isbot } from "isbot";
 import { renderToPipeableStream } from "react-dom/server";
 
-const ABORT_DELAY = 5_000;
+// Single fetch : Remix lit ce délai pour couper les promesses en attente,
+// et on coupe le rendu React une seconde plus tard.
+export const streamTimeout = 5_000;
 
 export default async function handleRequest(
   request: Request,
@@ -22,7 +24,7 @@ export default async function handleRequest(
 
   return new Promise((resolve, reject) => {
     const { abort, pipe } = renderToPipeableStream(
-      <RemixServer context={remixContext} url={request.url} abortDelay={ABORT_DELAY} />,
+      <RemixServer context={remixContext} url={request.url} />,
       {
         [callbackName]: () => {
           const body = new PassThrough();
@@ -35,6 +37,6 @@ export default async function handleRequest(
         onError(error) { responseStatusCode = 500; console.error(error); },
       }
     );
-    setTimeout(abort, ABORT_DELAY);
+    setTimeout(abort, streamTimeout + 1000);
   });
 }

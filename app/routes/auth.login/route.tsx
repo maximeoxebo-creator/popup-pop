@@ -1,5 +1,5 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
-import { json, redirect } from "@remix-run/node";
+import { redirect } from "@remix-run/node";
 import { Form, useActionData, useLoaderData } from "@remix-run/react";
 import {
   AppProvider as PolarisAppProvider,
@@ -19,12 +19,12 @@ export const links = () => [{ rel: "stylesheet", href: polarisStyles }];
 
 export const loader = async ({ request }: LoaderFunctionArgs) => {
   const errors = await login(request);
-  return json({ errors: errors || {} });
+  return { errors: errors || {} };
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
   const errors = await login(request);
-  if (errors) return json({ errors });
+  if (errors) return { errors };
   return redirect("/app");
 };
 

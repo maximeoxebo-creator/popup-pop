@@ -35,6 +35,8 @@
   },
   "devDependencies": {
     "@remix-run/dev": "^2.13.1",
+    "@remix-run/fs-routes": "^2.17.5",
+    "@remix-run/route-config": "^2.17.5",
     "@shopify/api-codegen-preset": "^1.1.1",
     "@types/node": "^24.0.0",
     "@types/react": "^18.2.31",

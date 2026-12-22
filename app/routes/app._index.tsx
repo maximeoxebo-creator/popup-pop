@@ -1,10 +1,10 @@
 import type { ActionFunctionArgs, LoaderFunctionArgs } from "@remix-run/node";
-import { json } from "@remix-run/node";
 import { useLoaderData, useSubmit, useNavigation } from "@remix-run/react";
 import {
   Page, Layout, Card, TextField, Button, Banner,
   BlockStack, Text, Badge, InlineStack, Divider, Select, RangeSlider, Checkbox,
 } from "@shopify/polaris";
+import { boundary } from "@shopify/shopify-app-remix/server";
 import { authenticate } from "~/shopify.server";
 import prisma, { withDbRetry } from "~/db.server";
 import { useState, useCallback } from "react";
@@ -75,7 +75,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
       prisma.popupSettings.create({ data: { shop } })
     );
   }
-  return json({ settings });
+  return { settings };
 };
 
 export const action = async ({ request }: ActionFunctionArgs) => {
@@ -126,8 +126,12 @@ export const action = async ({ request }: ActionFunctionArgs) => {
     })
   );
 
-  return json({ success: true });
+  return { success: true };
 };
+
+// Single fetch : les en-têtes posés par authenticate.admin (session
+// invalide, CSP) doivent être renvoyés par chaque route qui l'appelle.
+export const headers = boundary.headers;
 
 export default function Index() {
   const { settings } = useLoaderData<typeof loader>();

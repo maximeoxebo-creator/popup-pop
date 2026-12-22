@@ -1,5 +1,4 @@
 import type { LoaderFunctionArgs } from "@remix-run/node";
-import { json } from "@remix-run/node";
 import prisma, { withDbRetry } from "~/db.server";
 
 const corsHeaders = {
@@ -17,7 +16,7 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   const shop = url.searchParams.get("shop");
 
   if (!shop) {
-    return json({ error: "Shop required" }, { status: 400, headers: corsHeaders });
+    return Response.json({ error: "Shop required" }, { status: 400, headers: corsHeaders });
   }
 
   // Route appelée par le storefront : c'est souvent elle qui tombe sur une base
@@ -27,10 +26,12 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
   );
 
   if (!settings || !settings.isActive) {
-    return json({ active: false }, { headers: corsHeaders });
+    return Response.json({ active: false }, { headers: corsHeaders });
   }
 
-  return json({
+  // Route de ressource appelée par la vitrine : elle garde une vraie réponse
+  // JSON, avec ses en-têtes CORS, hors du format du single fetch.
+  return Response.json({
     active:       true,
     title:        settings.title,
     message:      settings.message,
